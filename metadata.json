@@ -1,0 +1,6 @@
+{
+  "name": "NexusBoard AI - Full-Stack AI Whiteboard SaaS",
+  "description": "Production-grade collaborative whiteboard SaaS with infinite canvas, AI brainstorming, AI flowcharts, real-time collaboration, and intelligent editing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

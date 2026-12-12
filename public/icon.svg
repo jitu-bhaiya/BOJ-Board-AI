@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bojBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="52%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="bojAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <radialGradient id="bojGlow" cx="25%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Studio Backdrop -->
+  <rect width="512" height="512" rx="116" fill="url(#bojBg)" />
+  <rect width="512" height="512" rx="116" fill="url(#bojGlow)" />
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4" />
+
+  <!-- Subtle Canvas Dot Matrix -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <circle cx="96" cy="96" r="5" />
+    <circle cx="132" cy="96" r="5" />
+    <circle cx="96" cy="132" r="5" />
+    <circle cx="416" cy="380" r="5" />
+    <circle cx="380" cy="416" r="5" />
+    <circle cx="416" cy="416" r="5" />
+  </g>
+
+  <!-- Collaborative Node Connector Motif -->
+  <g>
+    <line x1="176" y1="146" x2="336" y2="146" stroke="#ffffff" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+    <circle cx="176" cy="146" r="14" fill="#fbbf24" stroke="#ffffff" stroke-width="4" />
+    <rect x="244" y="134" width="24" height="24" rx="5" transform="rotate(45 256 146)" fill="#ffffff" />
+    <circle cx="336" cy="146" r="14" fill="#38bdf8" stroke="#ffffff" stroke-width="4" />
+  </g>
+
+  <!-- Geometric BOJ Monogram -->
+  <g>
+    <!-- B -->
+    <path
+      fill="#ffffff"
+      fill-rule="evenodd"
+      d="M 92 210 H 154 C 176 210 190 223 190 242 C 190 256 181 266 168 271 C 184 276 194 289 194 306 C 194 327 178 340 154 340 H 92 Z M 118 232 V 262 H 150 C 159 262 165 256 165 247 C 165 238 159 232 150 232 Z M 118 284 V 318 H 153 C 163 318 169 311 169 301 C 169 291 163 284 153 284 Z"
+    />
+    <!-- O -->
+    <rect
+      x="222"
+      y="223"
+      width="78"
+      height="104"
+      rx="39"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="26"
+    />
+    <!-- J -->
+    <path
+      d="M 404 223 L 404 295 A 31 32 0 0 1 342 295"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="26"
+      stroke-linecap="round"
+    />
+  </g>
+
+  <!-- Studio Accent Stroke -->
+  <rect x="166" y="374" width="180" height="10" rx="5" fill="url(#bojAccent)" />
+</svg>
