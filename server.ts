@@ -40,6 +40,21 @@ const app = express();
 app.set('trust proxy', 1);
 const server = http.createServer(app);
 
+function getConfiguredOrigins(): Set<string> {
+  const allowed = new Set<string>();
+  const raw = [process.env.APP_URL, ...(process.env.ALLOWED_ORIGINS || '').split(',')];
+  for (const entry of raw) {
+    const trimmed = entry?.trim();
+    if (!trimmed) continue;
+    try {
+      allowed.add(new URL(trimmed).origin);
+    } catch {
+      // ignore invalid URL entries
+    }
+  }
+  return allowed;
+}
+
 function isAllowedOrigin(origin: string | undefined, hostHeader: string | undefined): boolean {
   if (!origin) return false;
   try {
@@ -47,6 +62,7 @@ function isAllowedOrigin(origin: string | undefined, hostHeader: string | undefi
     if (hostHeader && parsed.host === hostHeader) return true;
     if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') return true;
     if (parsed.hostname.endsWith('.run.app')) return true;
+    if (getConfiguredOrigins().has(parsed.origin)) return true;
   } catch {
     return false;
   }
@@ -64,16 +80,32 @@ app.use(
 );
 app.use(express.json({ limit: '25mb' }));
 
+// Health check endpoint for Cloud Run / hosting platforms
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    app: 'BOJ Board AI',
+    environment: process.env.NODE_ENV || 'development',
+    timestamp: new Date().toISOString()
+  });
+});
+
 // Socket.IO Server Setup
 const io = new SocketIOServer(server, {
+  allowRequest: (req, callback) => {
+    const origin = req.headers.origin;
+    if (!origin) {
+      callback(null, true);
+      return;
+    }
+    const hostHeader =
+      (typeof req.headers['x-forwarded-host'] === 'string'
+        ? req.headers['x-forwarded-host'].split(',')[0].trim()
+        : undefined) || req.headers.host;
+    callback(null, isAllowedOrigin(origin, hostHeader));
+  },
   cors: {
-    origin: (origin, callback) => {
-      if (!origin || isAllowedOrigin(origin, undefined)) {
-        callback(null, true);
-      } else {
-        callback(null, false);
-      }
-    },
+    origin: true,
     credentials: true,
     methods: ['GET', 'POST']
   }
@@ -656,6 +688,11 @@ app.post('/api/ai/meeting-plan', authenticateToken, async (req: AuthenticatedReq
 async function startServer() {
   const PORT = Number(process.env.PORT) || 3000;
 
+  // Return JSON 404 for unknown API routes instead of falling through to SPA HTML
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API route not found' });
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -670,9 +707,10 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    app.use(express.static(path.join(__dirname, 'dist')));
+    const distPath = path.join(__dirname, 'dist');
+    app.use(express.static(distPath));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+      res.sendFile(path.join(distPath, 'index.html'));
     });
   }
 
